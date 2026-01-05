@@ -1,0 +1,9 @@
+/* src/pages/Page.css */
+.page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    text-align: center;
+  }
+  

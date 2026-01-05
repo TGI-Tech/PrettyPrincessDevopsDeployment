@@ -1,0 +1,38 @@
+/* src/assets/styles/index.css */
+
+/* Réinitialisation de certains styles par défaut pour garantir une apparence uniforme */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
+  background-color: pink; /* Fond de la page en rose */
+  background-image: url('../../assets/images/PrettyPrincess_et.png'); /* Chemin mis à jour */
+  background-repeat: repeat;
+  background-size: 50px 50px; /* Taille de chaque image en miniature */
+}
+
+.app {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Assurer que l'application prend toute la hauteur de la vue */
+}
+
+footer {
+  background-color: black; /* Couleur de fond du footer */
+  color: gold; /* Couleur du texte */
+  text-align: center; /* Centrer le texte */
+  padding: 5px 0; /* Hauteur réduite du footer */
+  font-style: italic; /* Texte en italique */
+  font-family: 'Arial', sans-serif; /* Police de caractères */
+  margin-top: auto; /* Placer le footer en bas de la page */
+  height: 30px; /* Hauteur précise du footer */
+}
