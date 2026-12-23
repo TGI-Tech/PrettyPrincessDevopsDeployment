@@ -1,29 +1,21 @@
 import React from 'react';
-import { Link, useParams } from 'react-router-dom';
-import AddToCart from '../components/AddToCart';
-import ProductArt from '../components/ProductArt';
+import { useNavigate, useParams } from 'react-router-dom';
+import products from '../data/products';
 import NotFound from './NotFound';
-import { findProduct, formatPrice } from '../data/products';
 
-const ProductDetails = () => {
+const ProductDetails = ({ addToCart }) => {
   const { id } = useParams();
-  const product = findProduct(id);
+  const navigate = useNavigate();
+  const product = products.find((p) => p.id === id);
   if (!product) return <NotFound />;
 
   return (
-    <main className="container page">
-      <p><Link to="/catalog">Back to catalog</Link></p>
-      <div className="details">
-        <div className="art"><ProductArt id={product.id} /></div>
-        <div>
-          <h1>{product.name}</h1>
-          <p className="price">{formatPrice(product.price)}</p>
-          <p>{product.description}</p>
-          <AddToCart product={product} />
-        </div>
-      </div>
-    </main>
+    <div className="content">
+      <h1>{product.name}</h1>
+      <p>Price: ${product.price}</p>
+      <button onClick={() => { addToCart(product.id); navigate('/cart'); }}>Add to cart</button>
+    </div>
   );
-};
+}
 
 export default ProductDetails;

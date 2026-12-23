@@ -1,11 +1,18 @@
 import React from 'react';
+import './Footer.css';
 
-const Footer = () => (
-  <footer className="shop-footer">
-    <div className="container">
-      <p>© {new Date().getFullYear()} Pretty Princess. Demo shop: products and prices are examples, and nothing is sold here.</p>
-    </div>
-  </footer>
-);
+const Footer = () => {
+  return (
+    <footer className="footer-container">
+      <div className="container">
+        <p className="footer-text mb-0">
+          &copy; 2024 PrettyPrincess Ecommerce. All rights reserved. | 
+           Terms of Service | 
+           Privacy Policy
+        </p>
+      </div>
+    </footer>
+  );
+};
 
 export default Footer;

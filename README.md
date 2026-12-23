@@ -6,13 +6,13 @@ A demo online shop built with React.
 
 ## Features
 
-- Catalog with search and category filter
+- Catalog with a product list and prices
 - Product pages
-- Cart with quantities, remembered in the browser
-- Demo checkout and order history
+- Cart, saved in the browser
+- Demo payment page and order history
 - Works on phones and desktops
 
-This is a demo: products and prices are examples, no payment is taken, and nothing leaves your browser. A real shop would need a server for accounts, stock and payments.
+This is a demo: prices are examples, no payment is taken, and nothing leaves your browser. A real shop would need a server for accounts, stock and payments.
 
 ## Technologies
 

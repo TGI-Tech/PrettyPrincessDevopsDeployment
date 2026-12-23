@@ -6,44 +6,32 @@ const open = (path) => render(<MemoryRouter initialEntries={[path]}><App /></Mem
 
 beforeEach(() => localStorage.clear());
 
-test('home page shows featured products', () => {
-  open('/');
-  expect(screen.getByRole('heading', { name: 'Featured' })).toBeInTheDocument();
-  expect(screen.getByRole('button', { name: 'Add Bag to cart' })).toBeInTheDocument();
-});
-
-test('catalog can be searched and filtered', () => {
+test('a customer can choose products, remove one and place an order', () => {
   open('/catalog');
-  expect(screen.getByRole('status')).toHaveTextContent('12 products');
-  fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Beauty' } });
-  expect(screen.getByRole('status')).toHaveTextContent('2 products');
-  fireEvent.change(screen.getByLabelText('Search'), { target: { value: 'lipstick' } });
-  expect(screen.getByRole('status')).toHaveTextContent('1 product');
+  fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+  fireEvent.change(screen.getByLabelText('Product'), { target: { value: 'watch' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
+  fireEvent.click(screen.getByRole('link', { name: 'Cart' }));
+  expect(screen.getByText('Total: $154')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Remove Bag' }));
+  expect(screen.getByText('Total: $89')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('link', { name: 'Go to payment' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Place order' }));
+  expect(screen.getByText(/Watch \(\$89\)/)).toBeInTheDocument();
 });
 
-test('a customer can add products, change quantity and place a demo order', () => {
-  open('/product/bag');
-  fireEvent.click(screen.getByRole('button', { name: 'Add Bag to cart' }));
-  fireEvent.click(screen.getByRole('link', { name: 'Cart (1)' }));
-  fireEvent.change(screen.getByLabelText('Quantity of Bag'), { target: { value: '3' } });
-  expect(screen.getByText('Total: $195.00')).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('link', { name: 'Check out' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Place demo order' }));
-  expect(screen.getByRole('heading', { name: 'Demo order placed' })).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'Cart (0)' })).toBeInTheDocument();
-  fireEvent.click(screen.getByRole('link', { name: 'See your orders' }));
-  expect(screen.getByText(/Bag × 3/)).toBeInTheDocument();
-});
-
-test('the cart is restored after a reload', () => {
+test('the cart is saved after a reload', () => {
   const { unmount } = open('/product/ring');
-  fireEvent.click(screen.getByRole('button', { name: 'Add Ring to cart' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Add to cart' }));
   unmount();
   open('/cart');
-  expect(screen.getByText('Total: $52.00')).toBeInTheDocument();
+  expect(screen.getByText('Total: $52')).toBeInTheDocument();
 });
 
-test('unknown products and pages show a not found message', () => {
-  open('/product/unknown');
-  expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+test('sign up page and unknown pages show the right title', () => {
+  const { unmount } = open('/signup');
+  expect(screen.getByRole('heading', { name: 'Sign Up' })).toBeInTheDocument();
+  unmount();
+  open('/unknown');
+  expect(screen.getByRole('heading', { name: '404 - Not Found' })).toBeInTheDocument();
 });

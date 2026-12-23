@@ -1,12 +1,12 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 
-const NotFound = () => (
-  <main className="container page">
-    <h1>Page not found</h1>
-    <p>This page does not exist.</p>
-    <Link className="btn-shop" to="/catalog">Shop the catalog</Link>
-  </main>
-);
+const NotFound = () => {
+  return (
+    <div className="content">
+      <h1>404 - Not Found</h1>
+      <p>The page you are looking for does not exist.</p>
+    </div>
+  );
+}
 
 export default NotFound;

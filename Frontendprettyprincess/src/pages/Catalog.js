@@ -1,43 +1,30 @@
 import React, { useState } from 'react';
-import ProductCard from '../components/ProductCard';
-import { categories, products } from '../data/products';
+import { Link } from 'react-router-dom';
+import ProductDropdown from '../components/ProductDropdown';
+import products from '../data/products';
 
-const Catalog = () => {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All');
+const Catalog = ({ addToCart }) => {
+  const [selected, setSelected] = useState('bag');
+  const [message, setMessage] = useState('');
+  const product = products.find((p) => p.id === selected);
 
-  const text = query.trim().toLowerCase();
-  const results = products.filter(
-    (p) =>
-      (category === 'All' || p.category === category) &&
-      `${p.name} ${p.description}`.toLowerCase().includes(text)
-  );
+  const handleAdd = () => {
+    addToCart(product.id);
+    setMessage(`${product.name} added to your cart.`);
+  };
 
   return (
-    <main className="container page">
+    <div className="content">
       <h1>Catalog</h1>
-      <div className="filters">
-        <label>
-          Search
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} />
-        </label>
-        <label>
-          Category
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            {categories.map((c) => <option key={c}>{c}</option>)}
-          </select>
-        </label>
-        <p role="status">{results.length} {results.length === 1 ? 'product' : 'products'}</p>
-      </div>
-      {results.length > 0 ? (
-        <ul className="product-grid">
-          {results.map((p) => <ProductCard key={p.id} product={p} />)}
-        </ul>
-      ) : (
-        <p>No products match. Try another word or category.</p>
-      )}
-    </main>
+      <p>Browse our wide selection of products.</p>
+      <ProductDropdown value={selected} onChange={(id) => { setSelected(id); setMessage(''); }} />
+      <p>
+        <Link to={`/product/${product.id}`}>{product.name}</Link>: ${product.price}
+      </p>
+      <button onClick={handleAdd}>Add to cart</button>
+      <p role="status">{message}</p>
+    </div>
   );
-};
+}
 
 export default Catalog;
