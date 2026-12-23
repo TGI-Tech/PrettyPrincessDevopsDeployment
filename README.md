@@ -1,14 +1,22 @@
-# Pretty Princess: Online Shop Front End
+# Pretty Princess: Demo Online Shop
 
-A React single-page application for the Pretty Princess online shop.
+A demo online shop built with React.
 
-## Pages
+**Live site:** https://tgi-tech.github.io/PrettyPrincessDevopsDeployment/
 
-Home, catalog, product details, search, shopping cart, payment, order history, login and sign-up, plus user and admin dashboards.
+## Features
+
+- Catalog with search and category filter
+- Product pages
+- Cart with quantities, remembered in the browser
+- Demo checkout and order history
+- Works on phones and desktops
+
+This is a demo: products and prices are examples, no payment is taken, and nothing leaves your browser. A real shop would need a server for accounts, stock and payments.
 
 ## Technologies
 
-React 18, React Router 6, Bootstrap 5 (React-Bootstrap) and Axios, built with Create React App.
+React 18, React Router 6 and Bootstrap 5, built with Create React App and tested with React Testing Library. Hosted on GitHub Pages.
 
 ## Run it
 
@@ -25,12 +33,12 @@ The app opens at http://localhost:3000.
 
 | Command | Purpose |
 |---|---|
-| `npm run build` | Create a production build in `build/` |
 | `npm test` | Run the tests |
+| `npm run build` | Create a production build in `build/` |
 
-## Status
+## Deployment
 
-This repository contains the front end only. Product data is requested from an API at `http://localhost:5000/api`, which is not included here.
+The `gh-pages` branch holds the production build that GitHub Pages serves. To update the site, build the app and replace that branch's files with the contents of `build/`.
 
 ## Author
 

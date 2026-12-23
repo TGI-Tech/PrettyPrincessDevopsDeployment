@@ -1,17 +1,25 @@
-
 import React from 'react';
-import logo from '../PrettyPrincess_Logo.png'; // Importez le chemin d'accès vers le logo
+import { Link } from 'react-router-dom';
+import logo from '../PrettyPrincess_Logo.png';
+import ProductCard from '../components/ProductCard';
+import { findProduct } from '../data/products';
 
-const Home = () => {
-  return (
-    <div>
-      <header>
-        {/* Logo PrettyPrincess */}
-        <img src={logo} alt="PrettyPrincess Logo" style={{ position: 'absolute', top: '10px', right: '10px', width: '100px' }} />
-      </header>
-      {/* Autre contenu de la page Home */}
+const featured = ['bag', 'perfume', 'watch', 'hat'].map(findProduct);
+
+const Home = () => (
+  <main>
+    <div className="hero">
+      <h1><img src={logo} alt="Pretty Princess" /></h1>
+      <p>Bags, jewellery, beauty and accessories.</p>
+      <Link className="btn-shop btn-yellow" to="/catalog">Shop the catalog</Link>
     </div>
-  );
-}
+    <div className="container page">
+      <h2>Featured</h2>
+      <ul className="product-grid">
+        {featured.map((p) => <ProductCard key={p.id} product={p} />)}
+      </ul>
+    </div>
+  </main>
+);
 
 export default Home;
