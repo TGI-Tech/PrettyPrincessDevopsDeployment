@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "./static/css/main.ee190f1f.css",
+    "main.js": "./static/js/main.df04d470.js",
+    "static/media/PrettyPrincess_Logo.png": "./static/media/PrettyPrincess_Logo.5d2ae53d6e8eb5484e35.png",
+    "index.html": "./index.html",
+    "main.ee190f1f.css.map": "./static/css/main.ee190f1f.css.map",
+    "main.df04d470.js.map": "./static/js/main.df04d470.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.ee190f1f.css",
+    "static/js/main.df04d470.js"
+  ]
+}
