@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "./static/css/main.ee190f1f.css",
-    "main.js": "./static/js/main.df04d470.js",
+    "main.css": "./static/css/main.83c55190.css",
+    "main.js": "./static/js/main.3ba49e5d.js",
     "static/media/PrettyPrincess_Logo.png": "./static/media/PrettyPrincess_Logo.5d2ae53d6e8eb5484e35.png",
     "index.html": "./index.html",
-    "main.ee190f1f.css.map": "./static/css/main.ee190f1f.css.map",
-    "main.df04d470.js.map": "./static/js/main.df04d470.js.map"
+    "main.83c55190.css.map": "./static/css/main.83c55190.css.map",
+    "main.3ba49e5d.js.map": "./static/js/main.3ba49e5d.js.map"
   },
   "entrypoints": [
-    "static/css/main.ee190f1f.css",
-    "static/js/main.df04d470.js"
+    "static/css/main.83c55190.css",
+    "static/js/main.3ba49e5d.js"
   ]
 }
